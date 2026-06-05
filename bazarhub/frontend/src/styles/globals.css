@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BAZARHUB DESIGN SYSTEM
+   Professional Dual-Theme Implementation
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Light Mode Colors - Clean, Professional, Trust-focused */
+    --background: 203 100% 98%;      /* #F8FAFC */
+    --foreground: 215 28% 17%;       /* #0F172A */
+    
+    --card: 0 0% 100%;               /* #FFFFFF */
+    --card-foreground: 215 28% 17%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 17%;
+    
+    --primary: 217 91% 60%;          /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 28% 17%;
+    
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 45%;
+    
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    
+    --radius: 0.5rem;
+    
+    /* Trust Level Colors */
+    --bronze: 28 65% 54%;
+    --silver: 0 0% 75%;
+    --gold: 51 100% 50%;
+    --platinum: 48 29% 89%;
+    --diamond: 187 100% 84%;
+  }
+
+  .dark {
+    /* Dark Mode Colors - Elegant, Premium, Eye-friendly */
+    --background: 222 47% 11%;       /* #0B1120 */
+    --foreground: 203 100% 98%;      /* #F8FAFC */
+    
+    --card: 217 33% 17%;             /* #111827 */
+    --card-foreground: 203 100% 98%;
+    
+    --popover: 217 33% 17%;
+    --popover-foreground: 203 100% 98%;
+    
+    --primary: 217 91% 68%;          /* #60A5FA */
+    --primary-foreground: 222 47% 11%;
+    
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 203 100% 98%;
+    
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 217 91% 68%;
+    --accent-foreground: 222 47% 11%;
+    
+    --destructive: 0 63% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 68%;
+    
+    /* Trust Level Colors (Dark Mode Adjusted) */
+    --bronze: 28 75% 64%;
+    --silver: 0 0% 85%;
+    --gold: 51 100% 60%;
+    --platinum: 48 39% 94%;
+    --diamond: 187 100% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Smooth theme transitions */
+  html {
+    color-scheme: light dark;
+  }
+}
+
+@layer components {
+  /* BazarHub Button Styles */
+  .btn-primary {
+    @apply bg-bazarhub-blue-600 hover:bg-bazarhub-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-muted font-medium py-2 px-4 rounded-lg transition-all duration-200;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-bazarhub-blue-600 text-bazarhub-blue-600 hover:bg-bazarhub-blue-50 font-medium py-2 px-4 rounded-lg transition-all duration-200;
+  }
+  
+  /* Trust Badge Styles */
+  .trust-badge {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  .trust-bronze {
+    @apply trust-badge bg-[var(--bronze)] text-white;
+  }
+  
+  .trust-silver {
+    @apply trust-badge bg-[var(--silver)] text-gray-900;
+  }
+  
+  .trust-gold {
+    @apply trust-badge bg-[var(--gold)] text-yellow-900;
+  }
+  
+  .trust-platinum {
+    @apply trust-badge bg-[var(--platinum)] text-gray-700;
+  }
+  
+  .trust-diamond {
+    @apply trust-badge bg-[var(--diamond)] text-cyan-900;
+  }
+  
+  /* Card Styles */
+  .card-hover {
+    @apply bg-card border border-border rounded-xl shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+  
+  /* Product Card */
+  .product-card {
+    @apply card-hover overflow-hidden group;
+  }
+  
+  .product-card:hover .product-image {
+    @apply scale-105;
+  }
+  
+  .product-image {
+    @apply transition-transform duration-300;
+  }
+  
+  /* Store Card */
+  .store-card {
+    @apply card-hover p-4;
+  }
+  
+  /* Verification Badge */
+  .verified-badge {
+    @apply inline-flex items-center gap-1 text-bazarhub-blue-600 dark:text-bazarhub-blue-400;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply text-foreground/80 hover:text-foreground font-medium transition-colors duration-200;
+  }
+  
+  .nav-link-active {
+    @apply text-primary font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-bazarhub-blue-600 to-bazarhub-blue-400;
+  }
+  
+  /* Safe Area for Mobile */
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* Hide Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Skeleton Loading */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
